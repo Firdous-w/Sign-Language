@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 40px;
+    color: #00ffe5;
+}
+
+header p {
+    color: #ccc;
+}
+
+.main-box {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.camera-box {
+    width: 400px;
+    height: 300px;
+    background: rgba(255,255,255,0.1);
+    border: 2px dashed #00ffe5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-box {
+    width: 300px;
+    height: 300px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00ffe5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#output {
+    font-size: 80px;
+    color: #00ff99;
+    margin-top: 20px;
+}
+
+.controls {
+    margin-top: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00ffe5;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00c3aa;
+}
+
+.team {
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-top: 1px solid #00ffe5;
+}

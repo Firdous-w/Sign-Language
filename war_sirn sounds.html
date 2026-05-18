@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WANI FIRDOUS - WAR CONTROL SYSTEM</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:black;
+    overflow-x:hidden;
+    color:white;
+    min-height:100vh;
+}
+
+/* Animated Background */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:
+    repeating-linear-gradient(
+        45deg,
+        rgba(255,0,0,0.06) 0px,
+        rgba(255,0,0,0.06) 20px,
+        transparent 20px,
+        transparent 40px
+    );
+    animation:bgMove 8s linear infinite;
+    z-index:-2;
+}
+
+@keyframes bgMove{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-200px,-200px);
+    }
+}
+
+/* Flashing Alert */
+
+.flash{
+    animation:flash 1s infinite;
+}
+
+@keyframes flash{
+    0%{
+        background:#000;
+    }
+    50%{
+        background:#220000;
+    }
+    100%{
+        background:#000;
+    }
+}
+
+/* Smoke Animation */
+
+.smoke{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.smoke span{
+    position:absolute;
+    bottom:-100px;
+    width:120px;
+    height:120px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    animation:smoke 12s linear infinite;
+}
+
+@keyframes smoke{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0.3;
+    }
+    100%{
+        transform:translateY(-1200px) scale(3);
+        opacity:0;
+    }
+}
+
+header{
+    text-align:center;
+    padding:30px 20px;
+}
+
+header h1{
+    font-size:3rem;
+    color:#ff0000;
+    text-shadow:0 0 20px red;
+}
+
+header h2{
+    margin-top:10px;
+    color:#ddd;
+    letter-spacing:3px;
+}
+
+.creator{
+    margin-top:15px;
+    color:#ff5555;
+    font-size:1.1rem;
+}
+
+/* Dashboard */
+
+.dashboard{
+    width:90%;
+    margin:20px auto;
+    background:rgba(255,0,0,0.05);
+    border:2px solid red;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 20px rgba(255,0,0,0.5);
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.box{
+    flex:1;
+    min-width:200px;
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid red;
+    text-align:center;
+    box-shadow:0 0 15px rgba(255,0,0,0.4);
+}
+
+.box h3{
+    margin-bottom:10px;
+    color:#ff4444;
+}
+
+/* AI Images */
+
+.images{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    width:300px;
+    height:190px;
+    border-radius:20px;
+    overflow:hidden;
+    border:2px solid red;
+    box-shadow:0 0 20px rgba(255,0,0,0.5);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Buttons */
+
+.controls{
+    width:90%;
+    margin:auto;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+button{
+    padding:18px;
+    border:none;
+    border-radius:15px;
+    background:
+    linear-gradient(45deg,#ff0000,#4d0000);
+    color:white;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,0,0,0.7);
+}
+
+button:hover{
+    transform:translateY(-5px) scale(1.04);
+    box-shadow:0 0 35px red;
+}
+
+.stop{
+    background:linear-gradient(45deg,#222,#000);
+}
+
+/* Volume Slider */
+
+.volume-box{
+    width:80%;
+    margin:30px auto;
+    text-align:center;
+}
+
+input[type=range]{
+    width:100%;
+    margin-top:15px;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#999;
+}
+
+</style>
+</head>
+
+<body class="flash">
+
+<!-- Smoke -->
+
+<div class="smoke">
+<span style="left:10%; animation-delay:0s;"></span>
+<span style="left:30%; animation-delay:2s;"></span>
+<span style="left:50%; animation-delay:4s;"></span>
+<span style="left:70%; animation-delay:1s;"></span>
+<span style="left:90%; animation-delay:3s;"></span>
+</div>
+
+<header>
+
+<h1>🚨 WAR CONTROL SYSTEM 🚨</h1>
+
+<h2>MILITARY EMERGENCY DASHBOARD</h2>
+
+<div class="creator">
+Created By : <b>WANI FIRDOUS</b>
+</div>
+
+</header>
+
+<!-- Dashboard -->
+
+<div class="dashboard">
+
+<div class="status">
+
+<div class="box">
+<h3>⚠ THREAT LEVEL</h3>
+<p id="threat">HIGH</p>
+</div>
+
+<div class="box">
+<h3>📡 SYSTEM STATUS</h3>
+<p>ONLINE</p>
+</div>
+
+<div class="box">
+<h3>🚨 ACTIVE ALERT</h3>
+<p id="alertName">NONE</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Images -->
+
+<div class="images">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511884642898-4c92249e20b6?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+</div>
+
+</div>
+
+<!-- Buttons -->
+
+<div class="controls">
+
+<button onclick="playSiren(1,'Nuclear Attack')">
+🚨 Nuclear Attack
+</button>
+
+<button onclick="playSiren(2,'Air Raid')">
+⚠ Air Raid Alarm
+</button>
+
+<button onclick="playSiren(3,'Helicopter Emergency')">
+🚁 Helicopter Emergency
+</button>
+
+<button onclick="playSiren(4,'Bomb Alert')">
+💣 Bomb Explosion
+</button>
+
+<button onclick="playSiren(5,'Fire Emergency')">
+🔥 Fire Emergency
+</button>
+
+<button onclick="playSiren(6,'Ambulance Siren')">
+🚑 Ambulance Alert
+</button>
+
+<button onclick="playSiren(7,'Police Ultra Siren')">
+🚓 Police Ultra Siren
+</button>
+
+<button onclick="playSiren(8,'Military Alarm')">
+📢 Military Base Alarm
+</button>
+
+<button onclick="playSiren(9,'Radiation Warning')">
+☢ Radiation Warning
+</button>
+
+<button onclick="playSiren(10,'City Evacuation')">
+🏃 City Evacuation
+</button>
+
+<button onclick="playSiren(11,'Cyber Attack')">
+💻 Cyber Attack Alert
+</button>
+
+<button onclick="playSiren(12,'Missile Launch')">
+🚀 Missile Launch
+</button>
+
+<button onclick="toggleFullscreen()">
+🖥 FULLSCREEN MODE
+</button>
+
+<button class="stop" onclick="stopSound()">
+⛔ STOP ALL
+</button>
+
+</div>
+
+<!-- Volume -->
+
+<div class="volume-box">
+
+<h2>🔊 Volume Control</h2>
+
+<input type="range" min="0" max="1" step="0.01" value="0.5" id="volume">
+
+</div>
+
+<footer>
+
+© 2026 WANI FIRDOUS | Advanced Emergency Simulator
+
+</footer>
+
+<script>
+
+let audioCtx;
+let oscillator;
+let gainNode;
+let interval;
+
+const volumeSlider = document.getElementById("volume");
+
+function playSiren(type,name){
+
+    stopSound();
+
+    document.getElementById("alertName").innerHTML = name;
+
+    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+
+    oscillator = audioCtx.createOscillator();
+
+    gainNode = audioCtx.createGain();
+
+    oscillator.connect(gainNode);
+
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.type = "sawtooth";
+
+    gainNode.gain.value = volumeSlider.value;
+
+    let minFreq = 200;
+    let maxFreq = 1000;
+    let speed = 200;
+
+    switch(type){
+
+        case 1:
+            minFreq=300;
+            maxFreq=1800;
+            speed=100;
+            break;
+
+        case 2:
+            minFreq=400;
+            maxFreq=1200;
+            speed=250;
+            break;
+
+        case 3:
+            minFreq=100;
+            maxFreq=700;
+            speed=500;
+            break;
+
+        case 4:
+            minFreq=700;
+            maxFreq=2200;
+            speed=80;
+            break;
+
+        case 5:
+            minFreq=250;
+            maxFreq=1500;
+            speed=140;
+            break;
+
+        case 6:
+            minFreq=500;
+            maxFreq=1700;
+            speed=120;
+            break;
+
+        case 7:
+            minFreq=450;
+            maxFreq=1600;
+            speed=140;
+            break;
+
+        case 8:
+            minFreq=350;
+            maxFreq=1300;
+            speed=200;
+            break;
+
+        case 9:
+            minFreq=900;
+            maxFreq=2400;
+            speed=70;
+            break;
+
+        case 10:
+            minFreq=250;
+            maxFreq=2000;
+            speed=100;
+            break;
+
+        case 11:
+            minFreq=600;
+            maxFreq=1900;
+            speed=60;
+            break;
+
+        case 12:
+            minFreq=1000;
+            maxFreq=2500;
+            speed=50;
+            break;
+    }
+
+    let high = true;
+
+    interval = setInterval(()=>{
+
+        if(high){
+
+            oscillator.frequency.setValueAtTime(
+                maxFreq,
+                audioCtx.currentTime
+            );
+
+        }else{
+
+            oscillator.frequency.setValueAtTime(
+                minFreq,
+                audioCtx.currentTime
+            );
+        }
+
+        high = !high;
+
+    },speed);
+
+    oscillator.start();
+
+}
+
+/* Volume Control */
+
+volumeSlider.addEventListener("input",()=>{
+
+    if(gainNode){
+        gainNode.gain.value = volumeSlider.value;
+    }
+
+});
+
+/* Stop */
+
+function stopSound(){
+
+    document.getElementById("alertName").innerHTML = "NONE";
+
+    if(interval){
+        clearInterval(interval);
+    }
+
+    if(oscillator){
+
+        try{
+            oscillator.stop();
+        }catch(e){}
+    }
+
+    if(audioCtx){
+        audioCtx.close();
+    }
+}
+
+/* Fullscreen */
+
+function toggleFullscreen(){
+
+    if(!document.fullscreenElement){
+
+        document.documentElement.requestFullscreen();
+
+    }else{
+
+        document.exitFullscreen();
+    }
+}
+
+/* Keyboard Shortcuts */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(e.key==="1") playSiren(1,'Nuclear Attack');
+    if(e.key==="2") playSiren(2,'Air Raid');
+    if(e.key==="3") playSiren(3,'Helicopter Emergency');
+    if(e.key==="4") playSiren(4,'Bomb Alert');
+    if(e.key==="5") playSiren(5,'Fire Emergency');
+    if(e.key==="0") stopSound();
+
+});
+
+</script>
+
+</body>
+</html>

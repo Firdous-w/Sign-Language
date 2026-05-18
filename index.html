@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Language AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>🤖 Sign Language AI</h1>
+        <p>Real-Time Hand Gesture Recognition System</p>
+    </header>
+
+    <!-- MAIN DISPLAY -->
+    <div class="main-box">
+
+        <div class="camera-box">
+            <p>📷 Camera Feed</p>
+            <!-- yahan tum future me video stream laga sakte ho -->
+        </div>
+
+        <div class="result-box">
+            <h2>Detected Output</h2>
+            <div id="output">--</div>
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="controls">
+        <button onclick="startAI()">Start AI</button>
+        <button onclick="stopAI()">Stop</button>
+        <button onclick="clearText()">Clear</button>
+    </div>
+
+    <!-- TEAM -->
+    <div class="team">
+        <h3>👨‍💻 Project Team</h3>
+        <p>Firdous Ahmad Wani</p>
+        <p>Aqib Ahmad</p>
+        <p>Faheem Shakeel</p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

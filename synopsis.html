@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Synopsis</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background:
+    linear-gradient(135deg,#050816,#0b1026,#111827);
+    overflow-x:hidden;
+}
+
+/* RGB Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:red;
+    filter:blur(180px);
+    top:-100px;
+    left:-100px;
+    opacity:0.4;
+    animation:move1 8s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:blue;
+    filter:blur(180px);
+    bottom:-100px;
+    right:-100px;
+    opacity:0.4;
+    animation:move2 8s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(100px,100px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-100px,-100px);
+    }
+}
+
+/* Main Container */
+
+.container{
+    position:relative;
+    width:900px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    border:2px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:50px;
+    color:white;
+    box-shadow:0 0 40px rgba(0,255,255,0.2);
+}
+
+/* Headings */
+
+h1{
+    text-align:center;
+    font-size:2.7rem;
+    color:#00ffff;
+    text-shadow:0 0 15px cyan;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    color:#ff66ff;
+    margin-bottom:30px;
+    font-size:1.5rem;
+}
+
+.title{
+    text-align:center;
+    font-size:2rem;
+    font-weight:bold;
+    color:#ffffff;
+    margin:30px 0;
+    line-height:1.5;
+    text-shadow:0 0 10px rgba(255,255,255,0.5);
+}
+
+.section{
+    margin-top:30px;
+}
+
+.section h3{
+    color:#00ffcc;
+    margin-bottom:15px;
+    font-size:1.4rem;
+    border-left:5px solid cyan;
+    padding-left:10px;
+}
+
+.section p{
+    font-size:1rem;
+    line-height:1.9;
+    color:#e5e5e5;
+    text-align:justify;
+}
+
+/* Image */
+
+.image-box{
+    width:100%;
+    margin-top:30px;
+    text-align:center;
+}
+
+.image-box img{
+    width:100%;
+    max-height:350px;
+    object-fit:cover;
+    border-radius:20px;
+    border:2px solid cyan;
+    box-shadow:0 0 30px rgba(0,255,255,0.3);
+}
+
+/* Submitted */
+
+.submitted{
+    margin-top:40px;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.box{
+    flex:1;
+    min-width:250px;
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.box h4{
+    color:#00ffff;
+    margin-bottom:15px;
+    font-size:1.2rem;
+}
+
+.box p{
+    line-height:1.8;
+    color:#ddd;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    margin-top:40px;
+    color:#aaa;
+    font-size:0.95rem;
+}
+
+/* Print */
+
+@media print{
+
+    body{
+        background:white;
+        padding:0;
+    }
+
+    .container{
+        width:100%;
+        box-shadow:none;
+        border:none;
+        background:white;
+        color:black;
+    }
+
+    h1,h2,.title,.section h3{
+        color:black;
+        text-shadow:none;
+    }
+
+    .section p,
+    .box p,
+    .footer{
+        color:black;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GDC BARAMULLAH</h1>
+
+<h2>Department of Computer Science</h2>
+
+<div class="title">
+PROJECT SYNOPSIS<br>
+A WEB BASED SIGN LANGUAGE TRANSLATOR USING HAND GESTURES RECOGNITION
+</div>
+
+<div class="section">
+
+<h3>Introduction</h3>
+
+<p>
+Sign language is a visual way of communication used by deaf and mute people to express their thoughts and emotions using hand gestures, facial expressions, and body movements. Many people face communication barriers because most individuals do not understand sign language. Our project helps in solving this communication gap by translating hand gestures into readable text in real time.
+</p>
+
+</div>
+
+<div class="section">
+
+<h3>About the Project</h3>
+
+<p>
+Our project is a Real Time Sign Language Recognition System developed using Python, OpenCV, and Machine Learning. The system captures live hand gestures through a webcam and processes them using computer vision techniques. Machine learning algorithms are used to identify and recognize hand signs accurately. The recognized gesture is then translated into text for better communication between deaf and normal people. This project aims to make communication easier, faster, and more interactive.
+</p>
+
+</div>
+
+<div class="image-box">
+
+<img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?q=80&w=1400&auto=format&fit=crop">
+
+</div>
+
+<div class="submitted">
+
+<div class="box">
+
+<h4>Submitted By</h4>
+
+<p>
+1. Faheem Shakeel Lone<br>
+Roll No : 220426<br><br>
+
+2. Aaqib Ahmad Malik<br>
+Roll No : 220407<br><br>
+
+3. Firdous Ahmad Wani<br>
+Roll No : 220475<br><br>
+
+4. Insha Iqlaq
+</p>
+
+</div>
+
+<div class="box">
+
+<h4>Project Details</h4>
+
+<p>
+Supervised By : Khursheed Sahab<br><br>
+
+Department : Department of Computer Applications<br><br>
+
+College Name : GDC Baramullah
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 | GDC Baramullah | Department of Computer Applications
+</div>
+
+</div>
+
+</body>
+</html>
